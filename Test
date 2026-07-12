@@ -1,0 +1,27 @@
+from fastapi import FastAPI
+import datetime
+import random
+
+app = FastAPI()
+
+vessels = {
+    "v1": {"name": "Tanker-01", "lat": 4.5, "lon": 103.0, "heading": 45, "speed": 5.0, "status": "underway"},
+    "v2": {"name": "Cargo-02", "lat": 3.8, "lon": 102.5, "heading": 120, "speed": 7.0, "status": "underway"},
+    "v3": {"name": "Fishing-03", "lat": 4.2, "lon": 103.8, "heading": 200, "speed": 3.0, "status": "anchored"},
+}
+
+@app.get("/vessels")
+def get_vessels():
+    result = []
+    for vid, data in vessels.items():
+        result.append({
+            "vessel_id": vid,
+            "name": data["name"],
+            "latitude": data["lat"],
+            "longitude": data["lon"],
+            "heading": data["heading"],
+            "speed": data["speed"],
+            "status": data["status"],
+            "timestamp": datetime.datetime.utcnow().isoformat() + "Z"
+        })
+    return result
